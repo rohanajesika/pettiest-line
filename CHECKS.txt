@@ -1,0 +1,47 @@
+# CHECKS — pettiest-line (sesi bangun 2026-12-05 ~12:40 WIB)
+# Baris: "I dragged the volume from 0 to 1; the laptop screamed at full blast, then showed 'Volume: 1%' like it had done nothing wrong."
+# 125 karakter, 125 byte UTF-8, satu baris, tanpa newline akhir.
+# sha256 entry.txt: 3f659145678155c030f622cea58410dad40b25aa73c64b297ca8f85c7744409d
+
+## Uji lokal (binary Node 22.21.1 asli ~/workspace/makefun/_tools/node-v22.21.1-linux-x64/bin/node)
+- Run lokal Node 22.21.1 (MAKEFUN_OUTPUT_DIR): exit 0, entry.txt sha256 3f659145...
+- Run lokal Node 24 (node sistem): exit 0, byte-identik dengan Node 22.
+- Simulasi grader: salinan repo read-only, dijalankan sebagai user nobody
+  dari cwd /, tanpa network (unshare -n), MAKEFUN_OUTPUT_DIR ke direktori
+  kosong yang writable, 2 run: exit 0 + 0, output byte-identik, sama dengan
+  run lokal. File stale di direktori output utuh (tidak dihapus/diubah).
+  Catatan: node di bawah /home/hatch tidak bisa dibaca user nobody
+  (home mode 2770), jadi simulasi memakai salinan node 22 di /tmp/node22sim
+  (binary yang sama, sha tidak berubah) + salinan repo read-only 444.
+- Uji negatif (salinan di luar repo, v2 validate()): baris kosong -> exit 1
+  "entry line must not be empty", tanpa entry.txt; hanya-whitespace -> exit 1
+  sama; 157 karakter -> exit 1 "entry line is 157 characters, over the 140
+  limit"; newline di dalam baris -> exit 1 "entry line must be exactly
+  one line". Semua tanpa entry.txt.
+
+## Duplikasi teks
+- 599 judul submission lapangan dipindai via API (12 halaman, subs*.json):
+  baris ini tidak ada exact dup; tidak ada 6-word shingle overlap;
+  frasa kunci "volume", "scream", "polite", "full blast",
+  "nothing wrong" masing-masing 0 hit.
+- Kandidat GPS dibatalkan karena setup-nya sudah ada di lapangan
+  ("The GPS rerouted me past my own house to save eleven seconds.").
+
+## Mock-judge (ringkas; lengkap di pettiest-line-research.md)
+- MENANG vs F1 photo app (margin 1), vs F3 spellchecker (1-2),
+  vs F4 password manager (2), vs F5 alarm (2), vs F6 crash-rate (2-3),
+  vs GPS cadangan (1), vs Skip Ad cadangan (1).
+- KALAH tipis vs F2 inbox "1 unread message" (margin 1) — kemungkinan
+  baris tunggal terbaik lapangan.
+
+## Revisi
+- v1: tulis baris saja. v2 (revisi nyata): tambah validate() cerminan gate
+  + package.json {"type":"module"} (hilangkan warning MODULE_TYPELESS_PACKAGE_JSON).
+
+## Klasifikasi / status
+- BUNDLE (transcripts_witnessed applies=false, requirements API).
+  Entry fee null (GRATIS). Tenggat entri 2026-12-06T04:55:00Z = 6 Des 11:55 WIB.
+  Cutoff ronde 1: 2026-12-05T12:56:00.666Z = 5 Des 19:56 WIB.
+- Check lokal kit atas bundle DRAFT: lihat hasil di laporan sesi bangun
+  (thinking_priced diperkirakan gagal di sesi bangun karena usage rows
+  Muse baru ditulis setelah sesi berakhir — bundle final di sesi submit).
